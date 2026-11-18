@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+_internal/
+firmware/
+build/
+dist/
+*.log
