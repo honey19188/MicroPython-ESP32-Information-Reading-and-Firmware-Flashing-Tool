@@ -378,8 +378,10 @@ class ESPToolManager:
             self.app.log_message("system", f"正在{description}...")
             self.set_progress(0)
             
-            # 使用当前解释器，保证虚拟环境里安装的 esptool 能被调用到
-            cmd = [sys.executable, "-m", "esptool"]
+            # 源码运行时使用当前解释器，保证虚拟环境里安装的 esptool 能被调用到；
+            # 打包成 EXE 后 sys.executable 指向程序自身，需改用系统 Python 运行 esptool
+            python_exe = "python" if getattr(sys, "frozen", False) else sys.executable
+            cmd = [python_exe, "-m", "esptool"]
             # 涉及设备的命令统一带上复位方式（--before）
             if "--port" in args:
                 cmd += ["--before", RESET_MODE_OPTIONS.get(self.reset_mode_var.get(), "default-reset")]
